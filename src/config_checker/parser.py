@@ -9,6 +9,11 @@ def parse_config(text: str) -> SwitchConfig:
         if line.startswith("hostname "):
             config.hostname = line.split(maxsplit=1)[1].strip()
 
-        # TODO: fill in config.vlans, mapping each VLAN ID to its name.
+        if line.startswith("vlan "):
+            vlan_id = int(line.split()[1])
+
+        if line.startswith(" name "):
+            name = line.split(maxsplit=1)[1].strip()
+            config.vlans[vlan_id] = name
 
     return config
