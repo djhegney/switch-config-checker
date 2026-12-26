@@ -1,0 +1,36 @@
+# Switch config checker
+
+Compares a switch config against a YAML baseline and reports anything that has drifted or is insecure.
+
+Status: early development. The parser currently reads the hostname only.
+
+## Setup
+
+Needs Python 3.10 or later.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+pytest
+```
+
+## Layout
+
+- `src/config_checker/models.py`: the data a parsed switch holds
+- `src/config_checker/parser.py`: turns config text into that data
+- `samples/switch-01.cfg`: made-up config with two deliberate faults
+- `samples/baseline.yaml`: how that switch should be set up
+- `tests/`: pytest tests
+
+## Roadmap
+
+- [x] Parse the hostname
+- [ ] Parse VLANs
+- [ ] Parse access ports
+- [ ] Load the baseline and compare
+- [ ] Command-line report
+- [ ] GitHub Actions
+- [ ] Pull live configs over SSH from a Containerlab network
+
+All configs in this repo are invented. IP addresses come from the ranges reserved for documentation.

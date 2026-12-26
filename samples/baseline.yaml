@@ -1,0 +1,14 @@
+hostname: switch-01
+
+vlans:
+  10: STAFF
+  20: CCTV
+  30: GUEST-WIFI
+
+access_ports:
+  GigabitEthernet0/1: 10
+  GigabitEthernet0/2: 20
+  GigabitEthernet0/3: 20
+
+security:
+  telnet_allowed: false
