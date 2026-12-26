@@ -1,5 +1,7 @@
 # Switch config checker
 
+![Tests](https://github.com/djhegney/switch-config-checker/actions/workflows/tests.yml/badge.svg)
+
 Compares a switch config against a YAML baseline and reports anything that has drifted or is insecure.
 
 Status: early development. The parser currently reads the hostname only.
@@ -30,7 +32,7 @@ pytest
 - [x] Parse access ports
 - [x] Load the baseline and compare
 - [x] Command-line report
-- [ ] GitHub Actions
+- [x] GitHub Actions
 - [ ] Pull live configs over SSH from a Containerlab network
 
 All configs in this repo are invented. IP addresses come from the ranges reserved for documentation.
