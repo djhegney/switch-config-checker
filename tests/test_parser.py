@@ -25,3 +25,15 @@ def test_parses_access_ports():
         "GigabitEthernet0/2": 20,
         "GigabitEthernet0/3": 30,
     }
+
+
+def test_detects_telnet():
+    config = parse_config(SAMPLE.read_text())
+
+    assert config.telnet_enabled is True
+
+
+def test_ssh_only_is_not_telnet():
+    config = parse_config("line vty 0 4\n transport input ssh\n")
+
+    assert config.telnet_enabled is False

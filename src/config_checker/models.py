@@ -8,3 +8,4 @@ class SwitchConfig:
     hostname: str = ""
     vlans: dict[int, str] = field(default_factory=dict)
     access_ports: dict[str, int] = field(default_factory=dict)
+    telnet_enabled: bool = False

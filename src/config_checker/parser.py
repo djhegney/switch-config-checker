@@ -23,4 +23,8 @@ def parse_config(text: str) -> SwitchConfig:
             access_vlan = int(line.split()[3])
             config.access_ports[port_name] = access_vlan
 
+        if line.startswith(" transport input "):
+            if "telnet" in line.split():
+                config.telnet_enabled = True
+
     return config
