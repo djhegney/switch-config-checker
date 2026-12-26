@@ -26,10 +26,10 @@ pytest
 ## Roadmap
 
 - [x] Parse the hostname
-- [ ] Parse VLANs
-- [ ] Parse access ports
-- [ ] Load the baseline and compare
-- [ ] Command-line report
+- [x] Parse VLANs
+- [x] Parse access ports
+- [x] Load the baseline and compare
+- [x] Command-line report
 - [ ] GitHub Actions
 - [ ] Pull live configs over SSH from a Containerlab network
 
