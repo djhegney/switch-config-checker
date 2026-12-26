@@ -13,7 +13,14 @@ def parse_config(text: str) -> SwitchConfig:
             vlan_id = int(line.split()[1])
 
         if line.startswith(" name "):
-            name = line.split(maxsplit=1)[1].strip()
-            config.vlans[vlan_id] = name
+            vlan_name = line.split(maxsplit=1)[1].strip()
+            config.vlans[vlan_id] = vlan_name
+
+        if line.startswith("interface "):
+            port_name = line.split()[1]
+
+        if line.startswith(" switchport access vlan "):
+            access_vlan = int(line.split()[3])
+            config.access_ports[port_name] = access_vlan
 
     return config
