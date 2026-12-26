@@ -17,6 +17,18 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Usage
+
+```bash
+python -m config_checker.cli samples/switch-01.cfg samples/baseline.yaml
+```
+
+```
+switch-01: 2 problems found
+- GigabitEthernet0/3: expected VLAN 20, found VLAN 30
+- Telnet is enabled
+```
+
 ## Layout
 
 - `src/config_checker/models.py`: the data a parsed switch holds
